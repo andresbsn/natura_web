@@ -13,6 +13,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
 button, input, select, textarea { font: inherit; }
@@ -734,6 +735,7 @@ textarea {
   gap: 1.25rem;
   grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
   max-width: 1280px;
+  min-width: 0;
 }
 
 .adminSidebar,
@@ -813,6 +815,7 @@ textarea {
   gap: 1rem;
   justify-content: space-between;
   margin-bottom: 1.25rem;
+  min-width: 0;
 }
 
 .adminStats {
@@ -922,6 +925,7 @@ textarea {
   min-width: 44rem;
   padding: 0.9rem 1rem;
   text-align: left;
+  width: 100%;
 }
 
 .promotionTableRow {
@@ -1114,6 +1118,19 @@ textarea {
   overflow: auto;
   padding: 1.25rem;
   width: 100%;
+}
+
+.adminWorkspace,
+.adminPage,
+.adminCard,
+.productModal,
+.adminForm,
+.modalFields,
+.modalBody,
+.createModalGrid,
+.orderModalGrid,
+.reportGrid {
+  min-width: 0;
 }
 
 .modalHeader h3 {
@@ -1863,6 +1880,41 @@ textarea {
   margin-bottom: 1.25rem;
 }
 
+@media (max-width: 960px) {
+  .adminShell {
+    grid-template-columns: 1fr;
+  }
+
+  .adminSidebar {
+    position: static;
+  }
+
+  .adminSidebar p:not(.eyebrow) {
+    max-width: 42rem;
+  }
+
+  .adminNav {
+    display: flex;
+    gap: 0.55rem;
+    margin: 1rem -0.25rem 0;
+    overflow-x: auto;
+    padding: 0.25rem;
+    scrollbar-width: thin;
+  }
+
+  .adminNav button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .modalBody,
+  .createModalGrid,
+  .orderModalGrid,
+  .settingsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 760px) {
   .nav {
     align-items: flex-start;
@@ -1912,6 +1964,35 @@ textarea {
     position: static;
   }
 
+  .section.adminPanel {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .adminSidebar,
+  .adminCard,
+  .productModal {
+    border-radius: 1.1rem;
+    padding: 1rem;
+  }
+
+  .adminSidebar h1,
+  .adminPageHeader h2 {
+    font-size: clamp(1.65rem, 8vw, 2.35rem);
+  }
+
+  .adminStats {
+    gap: 0.45rem;
+    width: 100%;
+  }
+
+  .adminStats span,
+  .pill {
+    font-size: 0.7rem;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
   .adminPageHeader,
   .cardHeader,
   .modalHeader,
@@ -1936,6 +2017,19 @@ textarea {
   .adminTableRow {
     min-width: 0;
     grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding: 0.85rem;
+  }
+
+  .adminTableRow > span {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .adminTableRow > .pill {
+    justify-self: start;
   }
 
   .promotionTableRow {
@@ -2007,6 +2101,38 @@ textarea {
 
   .modalActions button {
     width: 100%;
+  }
+
+  .modalBackdrop {
+    align-items: flex-start;
+    overflow-y: auto;
+    padding: 0.5rem;
+  }
+
+  .productModal {
+    max-height: calc(100dvh - 1rem);
+    padding: 0.9rem;
+  }
+
+  .modalHeader {
+    gap: 0.75rem;
+  }
+
+  .modalHeader > div {
+    min-width: 0;
+  }
+
+  .modalHeader h3 {
+    overflow-wrap: anywhere;
+  }
+
+  .catalogPriceRow {
+    align-items: stretch;
+    grid-template-columns: 1fr;
+  }
+
+  .catalogPriceRow input {
+    max-width: none;
   }
 
   .promoCard:nth-child(2) { transform: none; }
